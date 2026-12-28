@@ -25,7 +25,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/kics"
           docker run --rm -v "$PWD:/path:ro" -v "$RUNNER_TEMP/kics:/out" docker.io/checkmarx/kics:v2.2.3@sha256:3a4b37f6dc3e76b0169130e670f439f6d58e3a297734ff9ce1ceac5430634120 \
             scan -p /path --config /path/kics.config -o /out --report-formats sarif,json
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         # reporting only: code scanning is unavailable on a private repository without Advanced Security,
         # the scan itself still fails the job on findings
         continue-on-error: true
@@ -53,7 +53,7 @@ jobs:
           scan-type: fs
           scanners: vuln,secret
           trivy-config: trivy.yaml
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         # reporting only: code scanning is unavailable on a private repository without Advanced Security,
         # the scan itself still fails the job on findings
         continue-on-error: true
