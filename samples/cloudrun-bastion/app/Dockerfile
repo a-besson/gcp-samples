@@ -22,11 +22,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-# Pinned to upstream master @ 2026-07-24. Includes the smuggling/overflow/
-# stathost fixes above (commits bb7edc4, 879bf84, 7bc33a7, 623bfc0, 364cdb6,
-# 09312a1). Bump this SHA once a tinyproxy release > 1.11.3 ships them.
+# Pinned to upstream master commit 3991ac8 (2026-09-15). Includes the smuggling/
+# overflow/stathost fixes above (commits bb7edc4, 879bf84, 7bc33a7, 623bfc0,
+# 364cdb6, 09312a1) and the hostname ACL suffix-match bypass, CVE-2026-125371
+# (3991ac8). Built from source: no image scanner sees this binary, check the
+# upstream advisories by hand. Bump this SHA once a release > 1.11.3 ships them.
 RUN git clone https://github.com/tinyproxy/tinyproxy.git . \
-    && git checkout 2e47897011becd0b74e3dc8d217dca44132de363
+    && git checkout 3991ac8f98c6a9f05b3265018b812dbf2ca92c28
 
 RUN ./autogen.sh \
     && ./configure --prefix=/usr --disable-manpage-support \

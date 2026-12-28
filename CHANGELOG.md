@@ -5,12 +5,14 @@ Ce fichier trace l'historique des choix d'architecture, des spécifications et d
 
 ---
 
-## [2026-12-28] - Daily Log - PR Renovate en échec : trois causes corrigées (image `cloudrun-service`, contrainte `hashicorp/time`, `TFDOCS.md`)
+## [2026-12-28] - Daily Log - PR Renovate débloquées (image `cloudrun-service`, contrainte `hashicorp/time`, `TFDOCS.md`), puis revue des PR et dépendances invisibles pour la CI
 
 - **`trivy-image (cloudrun-service)` (#38, Python 3.15)** : le `pip` 26.3 de l'image déclare dans son SBOM (`pip/_vendor/bom.cdx.json`) un `setuptools` 70.3.0 vendoré (CVE-2025-47273). `pip` est désinstallé après l'installation des dépendances, comme sur `cloudrun-job`. Vérifié en local (Python 3.12 et 3.15) : `trivy image` à 0 HIGH/CRITICAL, HTTP 200.
 - **Lock file maintenance (#34)** : Renovate lit `~> 0.13` comme `^0.13` et rétrogradait `hashicorp/time` de 0.14.2 à 0.13.1 (`alb-internal/infra/bootstrap`). Contrainte passée à `~> 0.14`, version verrouillée inchangée.
 - **`pre-commit` sur les montées de version (#33, #34)** : Renovate ne régénère pas les `TFDOCS.md`. Nouveau `.terraform-docs.yml` partagé : plus de version de module ni de version verrouillée de provider dans ces fichiers (les `.tf` et les lock files font foi) ; les contraintes `~>` des providers y restent.
 - **Relevé, non traité** : `gunicorn` journalise `Control server error: Permission denied: '/home/appuser'` au démarrage de `cloudrun-service` (déjà le cas sur `main`, requêtes servies normalement) ; les PR de digest Python (#39, #40) restent « pending » car chaque re-publication du tag Docker Hub relance le délai de 7 jours.
+- **Images hors Dockerfile, non scannées par la CI (`fix(deps)`)** : `nginxinc/nginx-unprivileged` est archivé sur Docker Hub (plus de publication depuis le 2026-10-19), la suite est publiée sous `nginx/nginx-unprivileged`. `gke-base-sample` change de namespace : nginx 1.31.7 → 1.31.11 (avis nginx.org corrigés de 1.31.8 à 1.31.11, non détectés par Trivy), HIGH/CRITICAL corrigeables de 33 (dont 1 CRITICAL) à 9 (3 CVE `busybox`). Testée en local avec les restrictions du manifeste (uid 101, rootfs en lecture seule, aucune capability) : HTTP 200. Image reconstruite chaque semaine, donc publiée depuis moins de 7 jours au moment du changement. `curlimages/curl` 8.23.0 → 8.24.0 (49 → 7) et KICS v2.2.1 → v2.2.2 (2 CVE OpenSSL, mêmes résultats de scan).
+- **`tinyproxy` compilé depuis les sources (`fix(cloudrun-bastion)`)** : commit épinglé `2e47897` → `3991ac8` (5 commits amont), qui corrige CVE-2026-125371 (contournement d'ACL par nom d'hôte, non exploitable ici avec `Allow 0.0.0.0/0`). Aucun scanner ne voit ce binaire : avis amont à vérifier à la main. Image reconstruite, `GET` et `CONNECT` relayés en local.
 
 ## [2026-11-15] - Daily Log - Revue globale du dépôt (obsolescence, vulnérabilités, bonnes pratiques, conformité), correctifs Tier A et propositions acceptées
 
