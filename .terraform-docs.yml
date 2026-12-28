@@ -1,0 +1,32 @@
+# Shared terraform-docs configuration (terraform_docs pre-commit hook).
+#
+# TFDOCS.md deliberately carries no module version and no locked provider version: Renovate
+# bumps them in the .tf files and .terraform.lock.hcl but cannot regenerate the docs, so each
+# of those PRs failed check-quality. The .tf and lock files remain the source of truth.
+formatter: markdown table
+
+settings:
+  # The Providers table shows the ~> constraint, not the build recorded in .terraform.lock.hcl
+  lockfile: false
+
+content: |-
+  {{ .Requirements }}
+
+  {{ .Providers }}
+
+  ## Modules
+  {{ if .Module.ModuleCalls }}
+  | Name | Source |
+  | ---- | ------ |
+  {{- range .Module.ModuleCalls }}
+  | {{ .Name }} | {{ .Source }} |
+  {{- end }}
+  {{- else }}
+  No modules.
+  {{- end }}
+
+  {{ .Resources }}
+
+  {{ .Inputs }}
+
+  {{ .Outputs }}

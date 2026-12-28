@@ -39,6 +39,7 @@ repos:
           - --tf-init-args=-lockfile=readonly
       - id: terraform_docs
         args:
+          - --args=--config=.terraform-docs.yml
           - --hook-config=--path-to-file=../TFDOCS.md
           - --hook-config=--add-to-existing-file=true
           - --hook-config=--create-file-if-not-exist=true

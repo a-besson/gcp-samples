@@ -15,10 +15,10 @@
 
 ## Modules
 
-| Name | Source | Version |
-| ---- | ------ | ------- |
-| <a name="module_gke"></a> [gke](#module\_gke) | terraform-google-modules/kubernetes-engine/google//modules/beta-autopilot-private-cluster | ~> 44.0 |
-| <a name="module_project_services"></a> [project\_services](#module\_project\_services) | terraform-google-modules/project-factory/google//modules/project_services | ~> 18.0 |
+| Name | Source |
+| ---- | ------ |
+| gke | terraform-google-modules/kubernetes-engine/google//modules/beta-autopilot-private-cluster |
+| project_services | terraform-google-modules/project-factory/google//modules/project_services |
 
 ## Resources
 
