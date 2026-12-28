@@ -5,6 +5,13 @@ Ce fichier trace l'historique des choix d'architecture, des spécifications et d
 
 ---
 
+## [2026-12-28] - Daily Log - PR Renovate en échec : trois causes corrigées (image `cloudrun-service`, contrainte `hashicorp/time`, `TFDOCS.md`)
+
+- **`trivy-image (cloudrun-service)` (#38, Python 3.15)** : le `pip` 26.3 de l'image déclare dans son SBOM (`pip/_vendor/bom.cdx.json`) un `setuptools` 70.3.0 vendoré (CVE-2025-47273). `pip` est désinstallé après l'installation des dépendances, comme sur `cloudrun-job`. Vérifié en local (Python 3.12 et 3.15) : `trivy image` à 0 HIGH/CRITICAL, HTTP 200.
+- **Lock file maintenance (#34)** : Renovate lit `~> 0.13` comme `^0.13` et rétrogradait `hashicorp/time` de 0.14.2 à 0.13.1 (`alb-internal/infra/bootstrap`). Contrainte passée à `~> 0.14`, version verrouillée inchangée.
+- **`pre-commit` sur les montées de version (#33, #34)** : Renovate ne régénère pas les `TFDOCS.md`. Nouveau `.terraform-docs.yml` partagé : plus de version de module ni de version verrouillée de provider dans ces fichiers (les `.tf` et les lock files font foi) ; les contraintes `~>` des providers y restent.
+- **Relevé, non traité** : `gunicorn` journalise `Control server error: Permission denied: '/home/appuser'` au démarrage de `cloudrun-service` (déjà le cas sur `main`, requêtes servies normalement) ; les PR de digest Python (#39, #40) restent « pending » car chaque re-publication du tag Docker Hub relance le délai de 7 jours.
+
 ## [2026-11-15] - Daily Log - Revue globale du dépôt (obsolescence, vulnérabilités, bonnes pratiques, conformité), correctifs Tier A et propositions acceptées
 
 Revue complète consignée dans `REVIEW.md` (non versionné). Seuls les correctifs à faible rayon d'impact sont appliqués ici ; les majeures, l'IAM, le réseau et les changements de coût restent des propositions.

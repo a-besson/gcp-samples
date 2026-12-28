@@ -127,6 +127,7 @@ gcp-samples/
 ├── .github/workflows/    # CI (no cloud credentials): see "CI" below
 ├── .pre-commit-config.yaml   # Hygiene, gitleaks, Terraform fmt/validate/docs/tflint, conventional commits
 ├── .tflint.hcl           # Shared TFLint config (pre-commit + CI)
+├── .terraform-docs.yml   # Shared terraform-docs template of every TFDOCS.md
 ├── kics.config           # Shared KICS config (task/CI)
 ├── trivy.yaml            # Shared Trivy config (CI)
 └── .trivyignore.yaml     # Scoped, justified Trivy exceptions
@@ -155,6 +156,11 @@ Adding a sample means adding a `build-<sample>.yml` caller (copy an existing one
 > Two repository settings are prerequisites: the [Renovate GitHub App](https://github.com/apps/renovate) must be installed on the repository, and **Issues must be enabled**, since the Dependency Dashboard (where major updates are approved) is an issue.
 
 Each Terraform root commits its `.terraform.lock.hcl`, with provider hashes for `linux_amd64`, `darwin_arm64` and `darwin_amd64`; CI and the `terraform_validate` hook run `terraform init -lockfile=readonly`, so a provider changes only through a reviewed lock-file diff. Renovate updates these lock files for in-range provider releases (`rangeStrategy: update-lockfile`, after the 7-day cooling-off) and refreshes them weekly (`lockFileMaintenance`, never automerged: Terraform applies no release-age cooldown to that refresh).
+
+Renovate cannot regenerate documentation, so `TFDOCS.md` carries no module version and no locked provider version (`.terraform-docs.yml`): a version bump does not fail `check-quality`. A changed provider `~>` constraint still shows there and needs a `pre-commit run --all-files`.
+
+> [!WARNING]
+> Renovate reads a `~> 0.x` provider constraint as `0.x.*` only (npm caret range), so lock file maintenance downgrades a locked provider to the series written in the constraint. Keep that constraint on the locked minor (e.g. `~> 0.14` for `0.14.2`).
 
 ---
 
