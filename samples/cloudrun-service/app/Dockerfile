@@ -19,8 +19,10 @@ ENV APP_HOME /app
 WORKDIR $APP_HOME
 COPY . ./
 
-# Install production dependencies.
-RUN pip install --no-cache-dir -r requirements.txt
+# Install production dependencies, then drop pip: it is never used at runtime, and
+# the libraries it vendors (declared in its SBOM) carry HIGH CVEs (Trivy).
+RUN pip install --no-cache-dir -r requirements.txt \
+    && python -m pip uninstall -y pip
 
 RUN useradd -r -u 1000 appuser && chown -R appuser $APP_HOME
 USER appuser
