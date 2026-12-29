@@ -23,7 +23,7 @@
 
 | Name | Source |
 | ---- | ------ |
-| lb_http | terraform-google-modules/lb-http/google//modules/serverless_negs |
+| lb_http | GoogleCloudPlatform/lb-http/google//modules/serverless_negs |
 | project_services | terraform-google-modules/project-factory/google//modules/project_services |
 
 ## Resources

@@ -3,8 +3,8 @@
 # Reference: https://github.com/terraform-google-modules/terraform-google-lb-http/tree/main/modules/serverless_negs
 
 module "lb_http" {
-  source  = "terraform-google-modules/lb-http/google//modules/serverless_negs"
-  version = "~> 14.0"
+  source  = "GoogleCloudPlatform/lb-http/google//modules/serverless_negs"
+  version = "~> 14.3"
 
   name    = "exposed-service-lb${var.name_suffix}"
   project = var.project_id
