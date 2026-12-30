@@ -1,4 +1,4 @@
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
 
 # python:3.13-slim moved its base OS from Debian 12 (bookworm) to Debian 13
 # (trixie) on 2026-11-08 (same tag, new digest) — this pin's zlib1g build
